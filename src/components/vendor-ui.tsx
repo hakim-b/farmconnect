@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { SymbolView } from "expo-symbols";
-import { Button } from "heroui-native";
+import { Button } from "heroui-native/button";
 import { type ReactNode } from "react";
 import {
   KeyboardAvoidingView,

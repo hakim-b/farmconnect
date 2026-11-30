@@ -1,4 +1,3 @@
-import * as QueryParams from 'expo-auth-session/build/QueryParams';
 import { makeRedirectUri } from 'expo-auth-session';
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
@@ -37,12 +36,14 @@ export function identityFromUser(user: User | null) {
 }
 
 export async function createSessionFromUrl(url: string): Promise<Session | null> {
-  const { params, errorCode } = QueryParams.getQueryParams(url);
+  const callback = new URL(url);
+  const errorCode = callback.searchParams.get('errorCode');
   if (errorCode) throw new Error(errorCode);
 
-  const code = params.code;
-  const accessToken = params.access_token;
-  const refreshToken = params.refresh_token;
+  const fragment = new URLSearchParams(callback.hash.slice(1));
+  const code = fragment.get('code') ?? callback.searchParams.get('code');
+  const accessToken = fragment.get('access_token') ?? callback.searchParams.get('access_token');
+  const refreshToken = fragment.get('refresh_token') ?? callback.searchParams.get('refresh_token');
 
   if (code) {
     const { data: existing } = await supabase.auth.getSession();

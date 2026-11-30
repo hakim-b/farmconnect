@@ -1,7 +1,7 @@
 import { Redirect, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
-import { Button } from 'heroui-native';
+import { Button } from 'heroui-native/button';
 
 import { Wordmark } from '@/components/logo';
 import { RoleOptionCard, ROLE_OPTIONS } from '@/components/role-cards';

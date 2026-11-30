@@ -2,7 +2,8 @@ import { Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Image } from 'expo-image';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Tabs } from 'heroui-native';
+import { Button } from 'heroui-native/button';
+import { Tabs } from 'heroui-native/tabs';
 
 import { AddToCartSheet } from '@/components/add-to-cart-sheet';
 import { CertificationRow } from '@/components/farm-card';

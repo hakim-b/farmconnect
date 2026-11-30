@@ -1,7 +1,7 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { StyleSheet } from 'react-native';
-import { Button } from 'heroui-native';
+import { Button } from 'heroui-native/button';
 
 import { Wordmark } from '@/components/logo';
 import { EmptyState, LoadingScreen, Screen } from '@/components/screen';

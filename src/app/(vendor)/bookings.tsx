@@ -1,7 +1,7 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
-import { Button } from 'heroui-native';
+import { Button } from 'heroui-native/button';
 
 import { AccountHeader } from '@/components/account-header';
 import { FarmCalendar, dateKey, todayString } from '@/components/farm-calendar';
@@ -62,7 +62,7 @@ export default function VendorBookingsScreen() {
     const m: Record<string, { color: string }> = {};
     for (const [key, v] of byDay) m[key] = { color: v.pending ? theme.accent : theme.primary };
     return m;
-  }, [rows, theme.accent, theme.primary]);
+  }, [rows, theme]);
 
   const dayRows = useMemo(
     () => rows.filter((b) => dateKey(new Date(b.scheduled_at)) === selected),

@@ -2,7 +2,7 @@ import * as Location from 'expo-location';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, FlatList, PanResponder, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Easing, FlatList, PanResponder, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type PanResponderCallbacks } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
@@ -184,7 +184,7 @@ function MapPin() {
 }
 
 function UserLocationMarker({ coordinate }: { coordinate: { latitude: number; longitude: number } }) {
-  const pulse = useRef(new Animated.Value(0)).current;
+  const [pulse] = useState(() => new Animated.Value(0));
   useEffect(() => {
     const animation = Animated.loop(Animated.sequence([Animated.timing(pulse, { toValue: 1, duration: 1500, easing: Easing.out(Easing.quad), useNativeDriver: true }), Animated.timing(pulse, { toValue: 0, duration: 1500, easing: Easing.in(Easing.quad), useNativeDriver: true })]));
     animation.start(); return animation.stop;
@@ -250,12 +250,28 @@ function NearbySheet({ farms, selectedFarmId, onSelect, onHeightChange }: { farm
     const next = Math.min(Math.max(sheetHeightRef.current, minHeight), maxHeight);
     sheetHeightRef.current = next; setSheetHeight(next); report(next);
   }, [maxHeight, report]);
+  const startDrag = useCallback(() => {
+    dragStart.current = sheetHeightRef.current;
+  }, []);
+  const moveDrag = useCallback<NonNullable<PanResponderCallbacks['onPanResponderMove']>>((_, gesture) => {
+    const next = Math.min(maxHeight, Math.max(minHeight, dragStart.current - gesture.dy));
+    sheetHeightRef.current = next;
+    setSheetHeight(next);
+  }, [maxHeight]);
+  const finishDrag = useCallback<NonNullable<PanResponderCallbacks['onPanResponderRelease']>>((_, gesture) => {
+    const next = gesture.vy < -0.3 || sheetHeightRef.current > (minHeight + maxHeight) / 2 ? maxHeight : minHeight;
+    sheetHeightRef.current = next;
+    setSheetHeight(next);
+    report(next);
+  }, [maxHeight, report]);
+  // PanResponder registers these callbacks and invokes them during gestures.
+  // eslint-disable-next-line react-hooks/refs
   const panResponder = useMemo(() => PanResponder.create({
     onMoveShouldSetPanResponder: (_, gesture) => Math.abs(gesture.dy) > 3,
-    onPanResponderGrant: () => { dragStart.current = sheetHeightRef.current; },
-    onPanResponderMove: (_, gesture) => { const next = Math.min(maxHeight, Math.max(minHeight, dragStart.current - gesture.dy)); sheetHeightRef.current = next; setSheetHeight(next); },
-    onPanResponderRelease: (_, gesture) => { const next = gesture.vy < -0.3 || sheetHeightRef.current > (minHeight + maxHeight) / 2 ? maxHeight : minHeight; sheetHeightRef.current = next; setSheetHeight(next); report(next); },
-  }), [maxHeight, report]);
+    onPanResponderGrant: startDrag,
+    onPanResponderMove: moveDrag,
+    onPanResponderRelease: finishDrag,
+  }), [startDrag, moveDrag, finishDrag]);
   return <View style={[styles.sheet, { height: sheetHeight }]}>
     <View {...panResponder.panHandlers} style={styles.sheetHandleArea}><View style={styles.sheetHandle} /></View>
     <View style={styles.sheetHeader}><Text style={styles.sheetTitle}>{farms.length} nearby farms</Text></View>

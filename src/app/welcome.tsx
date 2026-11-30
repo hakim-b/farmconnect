@@ -1,5 +1,5 @@
 import { Redirect, useRouter } from "expo-router";
-import { Button } from "heroui-native";
+import { Button } from "heroui-native/button";
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
