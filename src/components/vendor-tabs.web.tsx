@@ -1,5 +1,5 @@
 import { TabList, Tabs, TabSlot, TabTrigger } from "expo-router/ui";
-import { Button } from "heroui-native";
+import { Button } from "heroui-native/button";
 import { StyleSheet } from "react-native";
 
 import { TabButton } from "@/components/tab-button.web";

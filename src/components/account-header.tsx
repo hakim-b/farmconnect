@@ -1,4 +1,4 @@
-import { Button } from "heroui-native";
+import { Button } from "heroui-native/button";
 import type { ReactNode } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 

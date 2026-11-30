@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Button } from 'heroui-native';
+import { Button } from 'heroui-native/button';
 
 import { EmptyState, LoadingScreen, Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';

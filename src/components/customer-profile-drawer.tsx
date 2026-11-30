@@ -1,7 +1,7 @@
 import { useAuth } from "@/hooks/use-auth";
 import { Image } from "expo-image";
 import { SymbolView } from "expo-symbols";
-import { Button } from "heroui-native";
+import { Button } from "heroui-native/button";
 import { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
