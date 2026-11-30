@@ -62,7 +62,7 @@ export default function VendorBookingsScreen() {
     const m: Record<string, { color: string }> = {};
     for (const [key, v] of byDay) m[key] = { color: v.pending ? theme.accent : theme.primary };
     return m;
-  }, [rows, theme.accent, theme.primary]);
+  }, [rows, theme]);
 
   const dayRows = useMemo(
     () => rows.filter((b) => dateKey(new Date(b.scheduled_at)) === selected),
